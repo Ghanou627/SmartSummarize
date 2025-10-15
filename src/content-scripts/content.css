@@ -1,0 +1,22 @@
+/* Content Script Styles for SmartSummarize */
+
+#smartsummarize-floating-button {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#smartsummarize-floating-button button:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}
+
