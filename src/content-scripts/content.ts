@@ -3,14 +3,25 @@
  * Handles page content extraction, text selection, and YouTube caption extraction
  */
 
+import { extractPageContent, isYouTubePage, getYouTubeVideoTitle } from '../utils/content-extractor';
+
 // Listen for messages from background and sidebar
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   console.log('Content script received message:', message);
   
   switch (message.type) {
     case 'EXTRACT_PAGE_CONTENT':
-      const content = extractPageContent();
-      sendResponse({ success: true, content });
+      try {
+        const extracted = extractPageContent();
+        sendResponse({ 
+          success: true, 
+          content: extracted.text,
+          title: extracted.title,
+          wordCount: extracted.wordCount
+        });
+      } catch (error: any) {
+        sendResponse({ success: false, error: error.message });
+      }
       break;
       
     case 'EXTRACT_YOUTUBE_CAPTIONS':
@@ -28,44 +39,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   return false;
 });
 
-/**
- * Extract main content from the current page
- */
-function extractPageContent(): string {
-  // Try to find main content area
-  const mainSelectors = [
-    'main',
-    'article',
-    '[role="main"]',
-    '.main-content',
-    '#main-content',
-    '.content',
-    '#content'
-  ];
-  
-  let contentElement: Element | null = null;
-  
-  for (const selector of mainSelectors) {
-    contentElement = document.querySelector(selector);
-    if (contentElement) break;
-  }
-  
-  // Fallback to body if no main content found
-  if (!contentElement) {
-    contentElement = document.body;
-  }
-  
-  // Extract text content
-  let text = contentElement.innerText || contentElement.textContent || '';
-  
-  // Clean up the text
-  text = text
-    .replace(/\s+/g, ' ') // Normalize whitespace
-    .replace(/\n{3,}/g, '\n\n') // Limit consecutive newlines
-    .trim();
-  
-  return text;
-}
+
 
 /**
  * Extract YouTube video captions
