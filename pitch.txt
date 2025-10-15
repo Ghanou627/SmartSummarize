@@ -1,0 +1,71 @@
+# SmartSummarize - Pitch Devpost
+
+## Tagline
+Résumez et expliquez n'importe quelle page web ou vidéo YouTube en quelques secondes.
+
+## Inspiration
+Dans un monde où l'information est abondante mais le temps est limité, nous avons créé SmartSummarize pour aider les utilisateurs à extraire rapidement l'essentiel de n'importe quel contenu web. Que vous soyez étudiant, chercheur, ou simplement curieux, SmartSummarize vous fait gagner un temps précieux.
+
+## What it does
+SmartSummarize est une extension Chrome (Manifest V3) qui offre trois fonctionnalités principales :
+
+1. **Résumer une page** : Génère un résumé court (1-3 phrases) et des points clés (3-6 bullets) de n'importe quelle page web
+2. **Expliquer du texte** : Sélectionnez du texte complexe et obtenez une explication simplifiée (niveau 12 ans)
+3. **Résumer une vidéo YouTube** : Extrait et résume automatiquement les sous-titres des vidéos YouTube
+
+L'extension respecte votre vie privée avec un mode hors ligne par défaut, et offre également un mode cloud optionnel pour des résultats améliorés via OpenAI ou Gemini.
+
+## How we built it
+- **Frontend** : React + TypeScript pour une interface utilisateur moderne et réactive
+- **Build System** : Vite pour un développement rapide et des builds optimisés
+- **Architecture** : Chrome Extension Manifest V3 avec background service worker, content scripts, et side panel
+- **AI Adapter** : Système modulaire supportant plusieurs modes (mock, on-device, cloud)
+- **Extraction de contenu** : Algorithmes avancés pour extraire le contenu principal des pages web et des vidéos YouTube
+
+## Challenges we ran into
+- **Manifest V3** : Adaptation aux nouvelles contraintes de sécurité et de performance de Chrome MV3
+- **Extraction YouTube** : Les sous-titres YouTube sont difficiles à extraire via le DOM, nécessitant plusieurs méthodes de fallback
+- **Résumé hors ligne** : Créer un résumeur basé sur des heuristiques qui fonctionne sans API externe
+- **UX** : Concevoir une interface intuitive dans l'espace limité d'un panneau latéral (360px de large)
+
+## Accomplishments that we're proud of
+- ✅ Extension complètement fonctionnelle avec toutes les fonctionnalités promises
+- ✅ Mode hors ligne qui fonctionne sans aucune clé API
+- ✅ Interface utilisateur élégante et responsive
+- ✅ Respect de la vie privée avec consentement explicite pour le mode cloud
+- ✅ Documentation complète et démo web accessible sans installation
+- ✅ Code propre, modulaire et bien testé
+
+## What we learned
+- Les subtilités de Chrome Extension Manifest V3
+- L'importance de l'extraction de contenu pour obtenir des résumés de qualité
+- Comment créer une expérience utilisateur fluide dans les contraintes d'une extension
+- Les défis de l'IA hors ligne vs cloud
+
+## What's next for SmartSummarize
+- **Modèles sur l'appareil** : Intégrer des modèles d'IA locaux (WebLLM, Transformers.js)
+- **Support multilingue** : Améliorer la détection et le traitement de plusieurs langues
+- **Export** : Permettre l'export des résumés en PDF, Markdown, ou vers des outils de prise de notes
+- **Personnalisation** : Permettre aux utilisateurs de définir la longueur et le style des résumés
+- **Intégrations** : Connecter avec Notion, Evernote, Google Docs
+- **Analytics** : Statistiques sur le temps économisé et les pages résumées
+
+## Built With
+- React
+- TypeScript
+- Vite
+- Chrome Extension API (Manifest V3)
+- OpenAI API (optionnel)
+- Gemini API (optionnel)
+
+## Try it out
+- [GitHub Repository](https://github.com/votre-username/SmartSummarize)
+- [Web Demo](https://votre-username.github.io/SmartSummarize/demo/)
+- [Download Extension](https://github.com/votre-username/SmartSummarize/releases)
+
+---
+
+**Budget** : $500-$1200 (MVP)
+**Team** : Abdellah Boumechouene
+**Contact** : boumechoieneabdellah@gmail.com
+

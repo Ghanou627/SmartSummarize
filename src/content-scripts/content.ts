@@ -3,7 +3,8 @@
  * Handles page content extraction, text selection, and YouTube caption extraction
  */
 
-import { extractPageContent, isYouTubePage, getYouTubeVideoTitle } from '../utils/content-extractor';
+import { extractPageContent } from '../utils/content-extractor';
+import { extractYouTubeCaptions, isYouTubeVideoPage } from '../utils/youtube-extractor';
 
 // Listen for messages from background and sidebar
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -25,8 +26,21 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       break;
       
     case 'EXTRACT_YOUTUBE_CAPTIONS':
-      extractYouTubeCaptions().then(captions => {
-        sendResponse({ success: true, captions });
+      if (!isYouTubeVideoPage()) {
+        sendResponse({ 
+          success: false, 
+          error: 'Cette fonctionnalité ne fonctionne que sur les pages vidéo YouTube' 
+        });
+        break;
+      }
+      
+      extractYouTubeCaptions().then(result => {
+        sendResponse({ 
+          success: true, 
+          captions: result.text,
+          videoTitle: result.videoTitle,
+          videoId: result.videoId
+        });
       }).catch(error => {
         sendResponse({ success: false, error: error.message });
       });
@@ -41,44 +55,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 
 
-/**
- * Extract YouTube video captions
- */
-async function extractYouTubeCaptions(): Promise<string> {
-  // Check if we're on a YouTube video page
-  if (!window.location.hostname.includes('youtube.com') || 
-      !window.location.pathname.includes('/watch')) {
-    throw new Error('Not a YouTube video page');
-  }
-  
-  // Try to extract captions from YouTube player
-  // Method 1: Check for caption track elements
-  const captionTracks = document.querySelectorAll('.ytp-caption-segment');
-  if (captionTracks.length > 0) {
-    const captions = Array.from(captionTracks)
-      .map(track => track.textContent)
-      .join(' ');
-    return captions;
-  }
-  
-  // Method 2: Try to get transcript from description or comments
-  // This is a fallback - in production, you'd use YouTube API
-  const description = document.querySelector('#description')?.textContent || '';
-  
-  if (description.length > 100) {
-    return description;
-  }
-  
-  // Method 3: Extract video title and description as fallback
-  const title = document.querySelector('h1.ytd-video-primary-info-renderer')?.textContent || 
-                document.querySelector('h1.title')?.textContent || '';
-  
-  if (title) {
-    return `Titre de la vidéo: ${title}\n\n${description}`;
-  }
-  
-  throw new Error('Impossible d\'extraire les sous-titres. Veuillez activer les sous-titres sur la vidéo.');
-}
+
 
 /**
  * Handle text selection and show floating button
