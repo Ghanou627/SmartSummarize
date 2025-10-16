@@ -2,6 +2,8 @@
 
 Une extension Chrome (Manifest V3) qui résume et explique n'importe quelle page web ou vidéo YouTube rapidement.
 
+**[Dépôt GitHub](https://github.com/Ghanou627/SmartSummarize)** | **[Démo Web](https://ghanou627.github.io/SmartSummarize/demo/)**
+
 ## 🎯 Fonctionnalités
 
 - **Résumer une page** : Génère un résumé court (1-3 phrases) + points clés (3-6 bullets) de n'importe quelle page web
@@ -24,9 +26,7 @@ Une extension Chrome (Manifest V3) qui résume et explique n'importe quelle page
 ### Option 2 : Construire depuis les sources
 
 ```bash
-# Cloner le dépôt
-git clone https://github.com/votre-username/SmartSummarize.git
-cd SmartSummarize
+# Cloner le dépôgit clone https://github.com/Ghanou627/SmartSummarize.git SmartSummarize
 
 # Installer les dépendances
 npm install
